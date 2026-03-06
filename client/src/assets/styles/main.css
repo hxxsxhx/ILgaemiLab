@@ -1,0 +1,837 @@
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.8/dist/web/static/pretendard.css");
+
+/* ===================================
+   토스 스타일 디자인 시스템
+   =================================== */
+
+/* 폰트 정의 */
+@font-face {
+    font-family: "TossFaceFont";
+    src: url("/font/TossFaceFontMac.ttf") format("truetype");
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* CSS Variables - 토스 컬러 시스템 */
+:root {
+    /* Primary Colors */
+    --toss-blue: #3182f6;
+    --toss-blue-light: #ebf4ff;
+    --toss-blue-dark: #1b64da;
+
+    /* Gray Scale */
+    --gray-900: #191f28;
+    --gray-800: #333d4b;
+    --gray-700: #4e5968;
+    --gray-600: #6b7684;
+    --gray-500: #8b95a1;
+    --gray-400: #b0b8c1;
+    --gray-300: #d1d6db;
+    --gray-200: #e5e8eb;
+    --gray-100: #f2f4f6;
+    --gray-50: #f9fafb;
+
+    /* Semantic Colors */
+    --success: #00c896;
+    --success-light: #e5fcf5;
+    --warning: #ffa724;
+    --warning-light: #fff4e5;
+    --danger: #f04452;
+    --danger-light: #ffebec;
+    --info: #3182f6;
+    --info-light: #ebf4ff;
+
+    /* Spacing */
+    --spacing-xs: 4px;
+    --spacing-sm: 8px;
+    --spacing-md: 16px;
+    --spacing-lg: 24px;
+    --spacing-xl: 32px;
+    --spacing-2xl: 48px;
+    --spacing-3xl: 64px;
+
+    /* Border Radius */
+    --radius-xs: 4px;
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 24px;
+    --radius-full: 9999px;
+
+    /* Shadows */
+    --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.05);
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.12);
+    --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.16);
+    --shadow-xl: 0 16px 48px rgba(0, 0, 0, 0.24);
+
+    /* Transition */
+    --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-base: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-slow: 350ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Global Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family:
+        "Pretendard",
+        "TossFaceFont",
+        -apple-system,
+        BlinkMacSystemFont,
+        system-ui,
+        Roboto,
+        sans-serif;
+    color: var(--gray-900);
+    background-color: var(--gray-50);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* 모든 form 요소에 폰트 상속 */
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+    font-size: inherit;
+    line-height: inherit;
+}
+
+/* Typography */
+.toss-headline1 {
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+}
+
+.toss-headline2 {
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+}
+
+.toss-headline3 {
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+}
+
+.toss-title1 {
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.toss-title2 {
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.toss-body1 {
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+.toss-body2 {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+.toss-caption {
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.4;
+}
+
+/* Button Base Styles */
+.toss-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px 24px;  /* 12px 20px -> 16px 24px */
+    font-size: 18px;  /* 16px -> 18px */
+    font-weight: 600;
+    border: none;
+    border-radius: var(--radius-md);  /* sm -> md */
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    white-space: nowrap;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    min-height: 52px;  /* 최소 높이 추가 */
+}
+
+.toss-button:disabled {
+    cursor: not-allowed;
+    opacity: 0.4;
+}
+
+/* Button Variants */
+.toss-button-primary {
+    background-color: var(--toss-blue);
+    color: white;
+}
+
+.toss-button-primary:hover:not(:disabled) {
+    background-color: var(--toss-blue-dark);
+}
+
+.toss-button-secondary {
+    background-color: var(--gray-100);
+    color: var(--gray-900);
+}
+
+.toss-button-secondary:hover:not(:disabled) {
+    background-color: var(--gray-200);
+}
+
+.toss-button-ghost {
+    background-color: transparent;
+    color: var(--gray-700);
+}
+
+.toss-button-ghost:hover:not(:disabled) {
+    background-color: var(--gray-100);
+}
+
+/* Button Sizes */
+.toss-button-large {
+    padding: 20px 32px;  /* 16px 24px -> 20px 32px */
+    font-size: 20px;  /* 18px -> 20px */
+    border-radius: var(--radius-lg);  /* md -> lg */
+    min-height: 60px;  /* 최소 높이 추가 */
+}
+
+.toss-button-small {
+    padding: 12px 20px;  /* 8px 16px -> 12px 20px */
+    font-size: 16px;  /* 14px -> 16px */
+    min-height: 44px;  /* 최소 높이 추가 */
+}
+
+.toss-button-full {
+    width: 100%;
+}
+
+/* Card */
+.toss-card {
+    background: white;
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-lg);
+    box-shadow: var(--shadow-sm);
+    transition: box-shadow var(--transition-base);
+}
+
+.toss-card:hover {
+    box-shadow: var(--shadow-md);
+}
+
+/* Input */
+.toss-input {
+    width: 100%;
+    padding: 18px 20px;  /* 14px 16px -> 18px 20px */
+    font-size: 18px;  /* 16px -> 18px */
+    border: 1.5px solid var(--gray-300);  /* 1px -> 1.5px */
+    border-radius: var(--radius-md);  /* sm -> md */
+    background-color: white;
+    transition: all var(--transition-fast);
+    outline: none;
+    height: 56px;  /* 명시적 높이 추가 */
+}
+
+.toss-input:focus {
+    border-color: var(--toss-blue);
+    box-shadow: 0 0 0 4px var(--toss-blue-light);  /* 3px -> 4px */
+}
+
+.toss-input-error {
+    border-color: var(--danger);
+}
+
+.toss-input-error:focus {
+    box-shadow: 0 0 0 4px var(--danger-light);  /* 3px -> 4px */
+}
+
+/* Label */
+.toss-label {
+    display: block;
+    margin-bottom: 10px;  /* 8px -> 10px */
+    font-size: 16px;  /* 14px -> 16px */
+    font-weight: 600;  /* 500 -> 600 */
+    color: var(--gray-700);
+}
+
+/* Form Group */
+.toss-form-group {
+    margin-bottom: var(--spacing-lg);
+}
+
+/* Badge */
+.toss-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 8px;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: var(--radius-full);
+    background-color: var(--gray-100);
+    color: var(--gray-700);
+}
+
+.toss-badge-primary {
+    background-color: var(--toss-blue-light);
+    color: var(--toss-blue);
+}
+
+.toss-badge-success {
+    background-color: var(--success-light);
+    color: var(--success);
+}
+
+.toss-badge-warning {
+    background-color: var(--warning-light);
+    color: var(--warning);
+}
+
+.toss-badge-danger {
+    background-color: var(--danger-light);
+    color: var(--danger);
+}
+
+/* Divider */
+.toss-divider {
+    height: 1px;
+    background-color: var(--gray-200);
+    border: none;
+    margin: var(--spacing-lg) 0;
+}
+
+/* Container */
+.toss-container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-md);
+}
+
+/* Animations */
+@keyframes toss-fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes toss-bounce {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-4px);
+    }
+}
+
+@keyframes toss-pulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.toss-animate-fade-in {
+    animation: toss-fade-in 0.3s ease-out;
+}
+
+.toss-animate-bounce {
+    animation: toss-bounce 0.5s ease-in-out infinite;
+}
+
+.toss-animate-pulse {
+    animation: toss-pulse 1s ease-in-out infinite;
+}
+
+/* Utility Classes */
+.toss-text-center {
+    text-align: center;
+}
+.toss-text-left {
+    text-align: left;
+}
+.toss-text-right {
+    text-align: right;
+}
+
+.toss-mt-xs {
+    margin-top: var(--spacing-xs);
+}
+.toss-mt-sm {
+    margin-top: var(--spacing-sm);
+}
+.toss-mt-md {
+    margin-top: var(--spacing-md);
+}
+.toss-mt-lg {
+    margin-top: var(--spacing-lg);
+}
+.toss-mt-xl {
+    margin-top: var(--spacing-xl);
+}
+
+.toss-mb-xs {
+    margin-bottom: var(--spacing-xs);
+}
+.toss-mb-sm {
+    margin-bottom: var(--spacing-sm);
+}
+.toss-mb-md {
+    margin-bottom: var(--spacing-md);
+}
+.toss-mb-lg {
+    margin-bottom: var(--spacing-lg);
+}
+.toss-mb-xl {
+    margin-bottom: var(--spacing-xl);
+}
+
+.toss-flex {
+    display: flex;
+}
+.toss-flex-column {
+    flex-direction: column;
+}
+.toss-flex-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.toss-flex-between {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.toss-gap-xs {
+    gap: var(--spacing-xs);
+}
+.toss-gap-sm {
+    gap: var(--spacing-sm);
+}
+.toss-gap-md {
+    gap: var(--spacing-md);
+}
+.toss-gap-lg {
+    gap: var(--spacing-lg);
+}
+
+/* ===================================
+   Common Layout Components
+   =================================== */
+
+/* Page Layout */
+.toss-page {
+    min-height: 100vh;
+    background-color: var(--gray-50);
+}
+
+.toss-page-gradient {
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--gray-50) 0%, var(--toss-blue-light) 100%);
+}
+
+/* Container Variations */
+.toss-container-sm {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-lg);
+}
+
+.toss-container-md {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-lg);
+}
+
+.toss-container-lg {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-lg);
+}
+
+/* Section */
+.toss-section {
+    margin-bottom: var(--spacing-2xl);
+}
+
+.toss-section-title {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: var(--spacing-lg);
+    color: var(--gray-900);
+}
+
+/* Grid System */
+.toss-grid {
+    display: grid;
+    gap: var(--spacing-lg);
+}
+
+.toss-grid-2 {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.toss-grid-3 {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.toss-grid-4 {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.toss-grid-auto {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}
+
+/* Progress Bar */
+.toss-progress-bar {
+    height: 8px;
+    background: var(--gray-200);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+}
+
+.toss-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--toss-blue), var(--toss-blue-dark));
+    transition: width 0.3s ease;
+    border-radius: var(--radius-full);
+}
+
+/* Banner / Alert */
+.toss-banner {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--spacing-md);
+    padding: var(--spacing-lg);
+    border-radius: var(--radius-md);
+    margin-bottom: var(--spacing-xl);
+}
+
+.toss-banner-info {
+    background: var(--info-light);
+}
+
+.toss-banner-success {
+    background: var(--success-light);
+}
+
+.toss-banner-warning {
+    background: var(--warning-light);
+}
+
+.toss-banner-danger {
+    background: var(--danger-light);
+}
+
+.toss-banner-icon {
+    font-size: 24px;
+    flex-shrink: 0;
+}
+
+/* Icon Box */
+.toss-icon-box {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-md);
+    font-size: 24px;
+}
+
+.toss-icon-box-sm {
+    width: 32px;
+    height: 32px;
+    font-size: 16px;
+}
+
+.toss-icon-box-lg {
+    width: 64px;
+    height: 64px;
+    font-size: 32px;
+}
+
+/* Stats Card */
+.toss-stat-card {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    padding: var(--spacing-lg);
+    background: white;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+}
+
+.toss-stat-icon {
+    font-size: 32px;
+    flex-shrink: 0;
+}
+
+.toss-stat-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.toss-stat-label {
+    font-size: 14px;
+    color: var(--gray-500);
+    margin-bottom: var(--spacing-xs);
+}
+
+.toss-stat-value {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--gray-900);
+}
+
+/* Loading State */
+.toss-loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-3xl);
+    gap: var(--spacing-md);
+}
+
+.toss-loading-icon {
+    font-size: 48px;
+    animation: toss-rotate 2s linear infinite;
+}
+
+@keyframes toss-rotate {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Empty State */
+.toss-empty-state {
+    text-align: center;
+    padding: var(--spacing-3xl);
+}
+
+.toss-empty-icon {
+    font-size: 64px;
+    color: var(--gray-400);
+    margin-bottom: var(--spacing-lg);
+}
+
+.toss-empty-text {
+    color: var(--gray-600);
+}
+
+/* Header - Smaller and cleaner */
+.toss-header {
+    background: transparent;
+    padding: var(--spacing-sm) 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.toss-header-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-lg);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Logo */
+.toss-logo {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.toss-logo-icon {
+    font-size: 20px;
+}
+
+/* Choice/Radio Item */
+.toss-choice-item {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    padding: var(--spacing-lg);
+    background: white;
+    border: 2px solid var(--gray-200);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.toss-choice-item:hover {
+    border-color: var(--toss-blue);
+    background: var(--toss-blue-light);
+}
+
+.toss-choice-item-selected {
+    border-color: var(--toss-blue);
+    background: var(--toss-blue-light);
+}
+
+.toss-radio {
+    width: 24px;
+    height: 24px;
+    border: 2px solid var(--gray-400);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all var(--transition-fast);
+}
+
+.toss-choice-item-selected .toss-radio {
+    border-color: var(--toss-blue);
+}
+
+.toss-radio-dot {
+    width: 12px;
+    height: 12px;
+    background: var(--toss-blue);
+    border-radius: 50%;
+}
+
+/* Quick Action Button */
+.toss-quick-action {
+    background: white;
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-lg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-sm);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.toss-quick-action:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--toss-blue);
+}
+
+.toss-quick-action-icon {
+    font-size: 32px;
+}
+
+.toss-quick-action-label {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--gray-700);
+}
+
+/* Category Card */
+.toss-category-card {
+    cursor: pointer;
+    transition: all var(--transition-base);
+    background: white;
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-lg);
+    box-shadow: var(--shadow-sm);
+}
+
+.toss-category-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+}
+
+.toss-category-header {
+    display: flex;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
+}
+
+.toss-category-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    flex-shrink: 0;
+}
+
+/* Margin Utilities */
+.toss-mt-2xl {
+    margin-top: var(--spacing-2xl) !important;
+}
+
+.toss-mt-3xl {
+    margin-top: var(--spacing-3xl) !important;
+}
+
+.toss-mb-2xl {
+    margin-bottom: var(--spacing-2xl) !important;
+}
+
+.toss-mb-3xl {
+    margin-bottom: var(--spacing-3xl) !important;
+}
+
+/* Responsive Utilities */
+@media (max-width: 768px) {
+    .toss-grid-2,
+    .toss-grid-3,
+    .toss-grid-4 {
+        grid-template-columns: 1fr;
+    }
+
+    .toss-container,
+    .toss-container-sm,
+    .toss-container-md,
+    .toss-container-lg {
+        padding: 0 var(--spacing-md);
+    }
+
+    .toss-hide-mobile {
+        display: none;
+    }
+}
+
+@media (min-width: 769px) {
+    .toss-hide-desktop {
+        display: none;
+    }
+}
